@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Vishnu Tools</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar glass">
+    <div class="sidebar-header">
+      <img src="assets/icons/icon-64.svg" alt="Logo" />
+      <h3>Admin</h3>
+    </div>
+    <nav>
+      <ul>
+        <li><button data-panel="overview" class="active">Dashboard</button></li>
+        <li><button data-panel="users">Users</button></li>
+        <li><button data-panel="tools">Tools</button></li>
+        <li><button data-panel="analytics">Analytics</button></li>
+        <li><button data-panel="settings">Settings</button></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-top glass">
+      <h2 id="panelTitle">Dashboard</h2>
+      <div class="admin-actions">
+        <button id="exportBtn" class="btn">Export DB</button>
+        <button id="importBtn" class="btn">Import JSON</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" />
+      </div>
+    </header>
+
+    <section id="overview" class="panel">
+      <div class="cards">
+        <div class="card glass"><h4>Total Users</h4><div id="totalUsers">0</div></div>
+        <div class="card glass"><h4>Total Files</h4><div id="totalFiles">0</div></div>
+        <div class="card glass"><h4>Storage Used</h4><div id="totalSize">0 KB</div></div>
+      </div>
+      <canvas id="chartMonthly" height="120"></canvas>
+    </section>
+
+    <section id="users" class="panel hidden">
+      <h3>Users</h3>
+      <div id="usersList"></div>
+    </section>
+
+    <section id="tools" class="panel hidden">
+      <h3>Tools</h3>
+      <div id="toolsList"></div>
+      <button id="addToolBtn" class="btn">Add Tool</button>
+    </section>
+
+    <section id="analytics" class="panel hidden">
+      <h3>Analytics</h3>
+      <canvas id="chartTools"></canvas>
+    </section>
+
+    <section id="settings" class="panel hidden">
+      <h3>Settings</h3>
+      <div>
+        <label>Site Title <input id="siteTitle" /></label>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

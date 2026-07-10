@@ -1,0 +1,15 @@
+/* admin.css — simple admin dashboard styles */
+:root{--bg:#0b1220;--card:rgba(255,255,255,0.03);--text:#e6eef8}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+.sidebar{position:fixed;left:14px;top:14px;bottom:14px;width:220px;padding:12px;border-radius:12px}
+.sidebar img{width:48px}
+.sidebar ul{list-style:none;padding:0;margin:18px 0}
+.sidebar li{margin-bottom:8px}
+.sidebar button{width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--text);text-align:left}
+.admin-main{margin-left:260px;padding:24px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px}
+.cards{display:flex;gap:12px;margin:12px 0}
+.card{padding:12px;border-radius:8px;background:var(--card);min-width:160px}
+.panel{margin-top:12px}
+.hidden{display:none}
+.btn{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)}

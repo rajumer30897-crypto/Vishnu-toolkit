@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vishnu Tools — Ultimate PDF & File Platform</title>
+  <meta name="description" content="Vishnu Tools — Lightweight, privacy-first, client-side PDF, image and file utilities. PWA-ready. No backend." />
+  <meta name="theme-color" content="#0f1724" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon-192.png" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Vishnu Tools Ultimate PDF Platform" />
+  <meta property="og:description" content="Client-side PDF, image and file tools — PWA-ready, runs on GitHub Pages." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/og.png" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous">
+  <!-- Libraries -->
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.9.179/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+  <canvas id="galaxy"></canvas>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <img class="logo" src="assets/icons/icon-64.svg" alt="Vishnu Tools">
+      <h1>Vishnu Tools</h1>
+    </div>
+
+    <div class="search-wrap">
+      <input id="globalSearch" placeholder="Search tools or files..." aria-label="Search" />
+      <button id="searchBtn" title="Search"><i class="fa fa-search"></i></button>
+    </div>
+
+    <div class="top-actions">
+      <button id="themeToggle" title="Toggle theme"><i class="fa fa-moon"></i></button>
+      <button id="installBtn" class="hidden">Install App</button>
+      <a href="admin.html" class="btn small">Admin</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero glass">
+      <div class="hero-text">
+        <h2>Ultimate PDF & File Tools — entirely client-side</h2>
+        <p>Fast, private, PWA-ready utilities: merge, split, rotate, convert and preview files — all in your browser.</p>
+        <div class="cta">
+          <button id="startBtn" class="btn primary">Get Started</button>
+          <a href="#tools" class="btn">Explore Tools</a>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <div class="preview-card glass">
+          <h3>Recent Files</h3>
+          <ul id="recentList" class="recent-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="tools">
+      <h3>Popular Tools</h3>
+      <div class="tool-grid" id="toolGrid">
+        <!-- Tool cards inserted by JS -->
+      </div>
+    </section>
+
+    <section class="dashboard glass" id="dashboard">
+      <h3>Dashboard</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Recent Uploads</h4>
+          <div id="recentUploads"></div>
+        </div>
+        <div class="card">
+          <h4>Favorites</h4>
+          <div id="favorites"></div>
+        </div>
+        <div class="card">
+          <h4>Storage</h4>
+          <div id="storageStats"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tool modal / workspace -->
+  <div id="workspace" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content glass">
+      <header class="modal-header">
+        <h4 id="toolTitle">Tool</h4>
+        <button id="closeWorkspace" class="btn icon" title="Close"><i class="fa fa-times"></i></button>
+      </header>
+      <div id="toolBody" class="modal-body">
+        <!-- dynamic tool UI -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer glass">
+    <div>© <span id="year"></span> Vishnu Tools — All client-side. <a href="README.md">Docs</a></div>
+    <div class="social">
+      <a href="#" aria-label="GitHub"><i class="fa fa-github"></i></a>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
